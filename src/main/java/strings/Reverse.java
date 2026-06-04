@@ -12,11 +12,12 @@ public class Reverse {
     }
 
     static String reverseString(String str) {
-        String result = "";
+        StringBuilder result = new StringBuilder();
         for (int i = str.length() - 1; i >= 0; i--)
-            result += str.charAt(i);
+            result.append(str.charAt(i));
 
-        return result.trim();
+        return result.toString()
+                     .trim();
     }
 
     static String reverseWord(String str) {
@@ -45,5 +46,5 @@ public class Reverse {
  * output:
  * Reverse String: nahk si eman ym
  * Reverse Word: khan is name my
- * Reverse Number: 4321
+ * Reverse Number: 54321
  */

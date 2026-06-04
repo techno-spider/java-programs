@@ -1,8 +1,8 @@
 package strings;
 
-public class RemoveDuplicateString {
+public class RemoveDuplicateCharacter {
     public static void main(String[] args) {
-        String str = "java1123";
+        String str = "programming";
         System.out.println(removeDuplicate(str));
     }
 
@@ -18,6 +18,5 @@ public class RemoveDuplicateString {
 }
 
 /*
- * output:
- * jav123
+ * output: progamin
  */
