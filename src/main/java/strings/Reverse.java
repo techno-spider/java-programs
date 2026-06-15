@@ -1,14 +1,18 @@
 package strings;
 
+import java.util.Arrays;
+
 public class Reverse {
 
     public static void main(String[] args) {
 
         String str = "my name is khan";
-        System.out.println("Reverse String: " + reverseString(str));
-        System.out.println("Reverse Word: " + reverseWord(str));
         int number = 12345;
+        String input = "Automation";
+        System.out.println("Reverse String using StringBuilder & for loop: " + reverseString(str));
+        System.out.println("Reverse Word: " + reverseWord(str));
         System.out.println("Reverse Number: " + reverseNumber(number));
+        System.out.println("Reverse without inbuilt method: " + Arrays.toString(reverse(input)));
     }
 
     static String reverseString(String str) {
@@ -18,6 +22,23 @@ public class Reverse {
 
         return result.toString()
                      .trim();
+    }
+
+    static char[] reverse(String str) {
+        char[] arr = str.toCharArray();
+
+        int start = 0;
+        int end = arr.length - 1;
+
+        while (start < end) {
+            char temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+
+            start++;
+            end--;
+        }
+        return arr;
     }
 
     static String reverseWord(String str) {
@@ -44,7 +65,8 @@ public class Reverse {
 
 /*
  * output:
- * Reverse String: nahk si eman ym
+ * Reverse String using StringBuilder & for loop: nahk si eman ym
  * Reverse Word: khan is name my
  * Reverse Number: 54321
+ * Reverse without inbuilt method: [n, o, i, t, a, m, o, t, u, A]
  */
