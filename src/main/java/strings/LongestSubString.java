@@ -12,6 +12,7 @@ public class LongestSubString {
 
     }
 
+
     public static String findLongestSubstring(String str) {
         int n = str.length();
         int left = 0;
