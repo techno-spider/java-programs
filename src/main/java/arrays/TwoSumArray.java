@@ -21,15 +21,18 @@ public class TwoSumArray {
         Map<Integer, Integer> map = new HashMap<>();
 
         for (int i = 0; i < nums.length; i++) {
-            Integer cIndex = map.get(nums[i]);
-            if (cIndex != null)
-                return new int[]{i, cIndex};
-            map.put(target - nums[i], i);
+            int num = nums[i];
+            int complement = target - num;
+
+            if (map.containsKey(complement)) {
+                return new int[]{map.get(complement), i};
+            }
+            map.put(num, i);
         }
         return new int[]{};
     }
 
-    // return matching numbers
+    // return matching numbers (values)
     public static int[] twoSumValues(int[] nums, int target) {
         Map<Integer, Integer> map = new HashMap<>();
 
@@ -54,7 +57,7 @@ public class TwoSumArray {
         return new int[]{};
     }
 
-    // return matching numbers
+    // return matching numbers (values)
     public static int[] twoSumForValue(int[] nums, int target) {
         for (int i = 0; i < nums.length; i++) {
             for (int j = i + 1; j < nums.length; j++) {

@@ -6,9 +6,23 @@ import java.util.Map;
 public class OccurrenceOfCharacter {
     public static void main(String[] args) {
 
-        String str = "pizza";
+        String str = "@goog_$   moring$$##";
 
-        characterCount(str);
+        countOfCharacter(str);
+
+        //characterCount(str);
+    }
+
+    // handle spaces and special characters
+    static void countOfCharacter(String str) {
+        Map<Character, Integer> map = new HashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            if (Character.isLetterOrDigit(ch)) {
+                map.put(ch, map.getOrDefault(ch, 0) + 1);
+            }
+        }
+        System.out.println(map);
     }
 
     private static void characterCount(String str) {
@@ -25,8 +39,6 @@ public class OccurrenceOfCharacter {
 }
 
 /*
-p : 1
-a : 1
-i : 1
-z : 2
+o/p:
+{r=1, g=3, i=1, m=1, n=1, o=3}
 */

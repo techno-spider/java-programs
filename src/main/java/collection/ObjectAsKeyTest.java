@@ -13,8 +13,8 @@ public class ObjectAsKeyTest {
         map.put(key1, "Value1");
         map.put(key2, "Value2");
 
-        System.out.println(map.get(key1));
-        System.out.println(map.get(key2));
+        System.out.println(map.get(key1)); // Value1
+        System.out.println(map.get(key2)); // Value2
 
         ObjectAsKey key3 = new ObjectAsKey(1, "Key1");
 
