@@ -61,6 +61,13 @@ public class Reverse {
         }
         return reversed;
     }
+
+    static String reverseRecursion(String str) {
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
+        return reverseRecursion(str.substring(1)) + str.charAt(0);
+    }
 }
 
 /*
